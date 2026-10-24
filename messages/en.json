@@ -1,0 +1,121 @@
+{
+  "localeLayout": {
+    "title": "Alumni",
+    "description": "A lifelong connection with the alumni community. Events, benefits, groups, and stories."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "brand": "Alumni",
+    "menu": "Primary",
+    "news": "News",
+    "events": "Events",
+    "benefits": "Benefits",
+    "groups": "Groups",
+    "stories": "Stories",
+    "signIn": "Sign in",
+    "switchLanguage": "Switch language"
+  },
+  "footer": {
+    "address": "Alumni Office, address to be confirmed",
+    "rights": "Alumni community"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page is not available yet.",
+    "home": "Back to the homepage"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "The community",
+      "title": "A lifelong connection",
+      "subtitle": "Studying here is the start of a global alumni community. Stay in touch, wherever you are.",
+      "primary": "See events",
+      "secondary": "Update your details"
+    },
+    "story": {
+      "eyebrow": "Featured story",
+      "title": "Voices from the community",
+      "body": "A short feature will introduce an alumnus, a volunteer, or a piece of university news.",
+      "link": "See alumni stories"
+    },
+    "events": {
+      "eyebrow": "Featured events",
+      "title": "What is coming up",
+      "intro": "Talks, festivals, and welcome socials will be listed here.",
+      "link": "See benefits",
+      "items": [
+        {
+          "title": "Alumni festival",
+          "meta": "On demand",
+          "body": "Selected talks and discussions from the community."
+        },
+        {
+          "title": "Conversation series",
+          "meta": "Date to be announced",
+          "body": "A research talk for alumni everywhere."
+        },
+        {
+          "title": "Welcome socials",
+          "meta": "Worldwide",
+          "body": "Local gatherings for alumni who are new to a city."
+        }
+      ]
+    },
+    "benefits": {
+      "eyebrow": "Alumni benefits",
+      "title": "Your way back",
+      "intro": "Benefits for eligible alumni will be described here.",
+      "link": "Find a group",
+      "items": [
+        {
+          "title": "Alumni card",
+          "body": "The official card for eligible alumni."
+        },
+        {
+          "title": "Journals",
+          "body": "Free access to selected academic resources."
+        },
+        {
+          "title": "Book club",
+          "body": "A shared reading list for alumni."
+        },
+        {
+          "title": "Careers",
+          "body": "Events, mentoring, and job listings for alumni."
+        }
+      ]
+    },
+    "groups": {
+      "eyebrow": "Alumni groups",
+      "title": "Find a group",
+      "body": "Regional and interest groups will help alumni meet near home.",
+      "link": "See alumni stories"
+    },
+    "stories": {
+      "eyebrow": "Stories",
+      "title": "Alumni stories",
+      "intro": "Profiles of alumni and their work will appear here.",
+      "link": "Stay connected",
+      "items": [
+        {
+          "title": "A volunteer",
+          "body": "Why alumni stay involved with the community."
+        },
+        {
+          "title": "A researcher",
+          "body": "Work that started on campus and continues now."
+        },
+        {
+          "title": "A new graduate",
+          "body": "The first year after leaving, in their own words."
+        }
+      ]
+    },
+    "stay": {
+      "eyebrow": "Stay connected",
+      "title": "Update your details",
+      "body": "A future account will hold contact details, preferences, and exclusive updates.",
+      "link": "Sign in"
+    }
+  }
+}
