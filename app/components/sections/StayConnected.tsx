@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import Container from "../ui/Container";
 import Section from "../ui/Section";
 import SectionHeading from "../ui/SectionHeading";
@@ -15,12 +16,12 @@ export default function StayConnected() {
           subtitle={t("body")}
           onDark
         />
-        <a
-          href="#stay"
+        <Link
+          href="/login"
           className="mt-6 inline-flex items-center bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100"
         >
           {t("link")}
-        </a>
+        </Link>
       </Container>
     </Section>
   );

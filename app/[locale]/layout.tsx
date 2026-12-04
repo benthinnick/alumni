@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Footer from "../components/footer";
 import Navbar from "../components/navbar";
 import { fontRootClassName, fontRootStyle } from "../fonts";
+import { getSessionUser } from "@/app/lib/supabase/server";
 import { routing } from "@/i18n/routing";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -66,6 +67,8 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const t = await getTranslations("nav");
+  const user = await getSessionUser();
+  const signedIn = Boolean(user);
 
   return (
     <html
@@ -78,11 +81,11 @@ export default async function LocaleLayout({
           <a href="#main" className="skip-link">
             {t("skip")}
           </a>
-          <Navbar />
+          <Navbar signedIn={signedIn} />
           <main id="main" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <Footer signedIn={signedIn} />
         </NextIntlClientProvider>
       </body>
     </html>

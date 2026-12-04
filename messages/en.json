@@ -13,6 +13,7 @@
     "groups": "Groups",
     "stories": "Stories",
     "signIn": "Sign in",
+    "account": "Account",
     "switchLanguage": "Switch language"
   },
   "footer": {
@@ -42,24 +43,8 @@
       "eyebrow": "Featured events",
       "title": "What is coming up",
       "intro": "Talks, festivals, and welcome socials will be listed here.",
-      "link": "See benefits",
-      "items": [
-        {
-          "title": "Alumni festival",
-          "meta": "On demand",
-          "body": "Selected talks and discussions from the community."
-        },
-        {
-          "title": "Conversation series",
-          "meta": "Date to be announced",
-          "body": "A research talk for alumni everywhere."
-        },
-        {
-          "title": "Welcome socials",
-          "meta": "Worldwide",
-          "body": "Local gatherings for alumni who are new to a city."
-        }
-      ]
+      "empty": "No events have been published yet.",
+      "link": "See benefits"
     },
     "benefits": {
       "eyebrow": "Alumni benefits",
@@ -111,11 +96,52 @@
         }
       ]
     },
+    "instagram": {
+      "eyebrow": "Instagram",
+      "title": "From the community",
+      "empty": "Instagram posts will appear here once the account is connected.",
+      "view": "View on Instagram",
+      "imageAlt": "Instagram post"
+    },
     "stay": {
       "eyebrow": "Stay connected",
       "title": "Update your details",
       "body": "A future account will hold contact details, preferences, and exclusive updates.",
       "link": "Sign in"
+    }
+  },
+  "auth": {
+    "notConfigured": "Supabase is not configured. Add the URL and keys from .env.example.",
+    "login": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "required": "Enter your email and password.",
+      "invalid": "Those details were not recognized."
+    },
+    "account": {
+      "title": "Your account",
+      "signedIn": "Signed in as {email}",
+      "signOut": "Sign out",
+      "memberNote": "An administrator can add events.",
+      "addUser": "Add a user",
+      "addEvent": "Add an event",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "titleLabel": "Title",
+      "when": "Date and time",
+      "location": "Location",
+      "description": "Description",
+      "createUser": "Create user",
+      "createEvent": "Create event",
+      "userCreated": "User created.",
+      "eventCreated": "Event created.",
+      "required": "Fill in the required fields.",
+      "passwordShort": "Use at least 8 characters.",
+      "failed": "That could not be saved.",
+      "forbidden": "Only an administrator can do that."
     }
   }
 }

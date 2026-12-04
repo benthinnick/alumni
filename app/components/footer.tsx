@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { sectionNav } from "@/app/lib/sectionNav";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Container from "./ui/Container";
@@ -6,9 +7,10 @@ import Container from "./ui/Container";
 const linkClass =
   "text-sm text-slate-200 underline-offset-4 hover:text-white hover:underline";
 
-export default function Footer() {
+export default function Footer({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations("nav");
   const footer = useTranslations("footer");
+  const locale = useLocale();
 
   return (
     <footer className="border-t border-white/10 bg-slate-950 text-slate-200">
@@ -19,15 +21,21 @@ export default function Footer() {
           <ul className="flex flex-wrap gap-x-4 gap-y-2">
             {sectionNav.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className={linkClass}>
+                <a href={`/${locale}#${item.id}`} className={linkClass}>
                   {t(item.key)}
                 </a>
               </li>
             ))}
             <li>
-              <a href="#stay" className={linkClass}>
-                {t("signIn")}
-              </a>
+              {signedIn ? (
+                <Link href="/account" className={linkClass}>
+                  {t("account")}
+                </Link>
+              ) : (
+                <Link href="/login" className={linkClass}>
+                  {t("signIn")}
+                </Link>
+              )}
             </li>
           </ul>
         </nav>

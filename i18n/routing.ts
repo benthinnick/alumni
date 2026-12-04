@@ -7,5 +7,7 @@ export const routing = defineRouting({
   localeDetection: false,
   pathnames: {
     "/": "/",
+    "/login": "/login",
+    "/account": "/account",
   },
 });
