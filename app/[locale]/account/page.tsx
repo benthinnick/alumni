@@ -5,6 +5,7 @@ import { redirect } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { signOut } from "@/app/lib/auth/actions";
 import { isSupabaseConfigured } from "@/app/lib/supabase/env";
+import { listInstagramEmbeds } from "@/app/lib/supabase/public";
 import { getProfile, getSessionUser } from "@/app/lib/supabase/server";
 import Container from "../../components/ui/Container";
 import Section from "../../components/ui/Section";
@@ -78,7 +79,7 @@ export default async function AccountPage({
           </button>
         </form>
         {profile?.role === "admin" ? (
-          <AccountForms />
+          <AccountForms embeds={await listInstagramEmbeds()} />
         ) : (
           <p className="mt-8 max-w-2xl leading-relaxed">{t("memberNote")}</p>
         )}

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
+import { instagramEmbedUrls } from "@/app/lib/instagram/embeds";
 import { groupLink } from "@/app/lib/groups";
 import { parseProfile, parseSignup, plainText } from "./profile";
 import type { FormState } from "./types";
@@ -170,7 +171,7 @@ export async function createGroup(
   const description = plainText(String(formData.get("description") ?? ""), 500);
   const city = plainText(String(formData.get("city") ?? ""), 80);
   const country = plainText(String(formData.get("country") ?? ""), 80);
-  if (!name || !city || !country) return { error: "required", ok: false };
+  if (!name) return { error: "required", ok: false };
 
   const telegram = groupLink(String(formData.get("telegram") ?? ""), "telegram");
   const whatsapp = groupLink(String(formData.get("whatsapp") ?? ""), "whatsapp");
@@ -187,8 +188,8 @@ export async function createGroup(
     .insert({
       name,
       description: description || null,
-      city,
-      country,
+      city: city || null,
+      country: country || null,
       telegram_url: telegram.url,
       whatsapp_url: whatsapp.url,
       discord_url: discord.url,
@@ -205,8 +206,31 @@ export async function createGroup(
   });
   if (membership.error) return { error: "failed", ok: false };
 
-  revalidatePath(`/${await getLocale()}/groups`);
-  return { error: null, ok: true };
+  const interests = groupInterests(String(formData.get("interests") ?? ""));
+  if (interests.length > 0) {
+    const saved = await supabase.from("group_interests").insert(
+      interests.map((name) => ({ group_id: data.id, name })),
+    );
+    if (saved.error) return { error: "failed", ok: false };
+  }
+
+  const locale = await getLocale();
+  revalidatePath(`/${locale}/groups`);
+  redirect({ href: { pathname: "/groups/[id]", params: { id: data.id } }, locale });
+}
+
+function groupInterests(value: string) {
+  const seen = new Set<string>();
+  const names: string[] = [];
+  for (const part of value.split(",")) {
+    const name = plainText(part, 40);
+    const key = name.toLowerCase();
+    if (!name || seen.has(key)) continue;
+    seen.add(key);
+    names.push(name);
+    if (names.length === 8) break;
+  }
+  return names;
 }
 
 async function changeMembership(formData: FormData, join: boolean) {
@@ -225,7 +249,10 @@ async function changeMembership(formData: FormData, join: boolean) {
     ? await query.insert({ group_id: groupId, user_id: user.id })
     : await query.delete().eq("group_id", groupId).eq("user_id", user.id);
 
-  if (!error) revalidatePath(`/${locale}/groups`);
+  if (!error) {
+    revalidatePath(`/${locale}/groups`);
+    revalidatePath(`/${locale}/groups/${groupId}`);
+  }
 }
 
 export async function joinGroup(formData: FormData) {
@@ -234,4 +261,42 @@ export async function joinGroup(formData: FormData) {
 
 export async function leaveGroup(formData: FormData) {
   await changeMembership(formData, false);
+}
+
+export async function createInstagramEmbed(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const adminUser = await requireAdmin();
+  if (!adminUser) return { error: "forbidden", ok: false };
+
+  const [permalink] = instagramEmbedUrls([String(formData.get("permalink") ?? "")]);
+  if (!permalink) return { error: "invalid", ok: false };
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "config", ok: false };
+
+  const { error } = await supabase.from("instagram_embeds").insert({
+    permalink,
+    created_by: adminUser.id,
+  });
+  if (error) return { error: "failed", ok: false };
+
+  revalidatePath(`/${await getLocale()}`, "layout");
+  return { error: null, ok: true };
+}
+
+export async function deleteInstagramEmbed(formData: FormData) {
+  const adminUser = await requireAdmin();
+  const locale = await getLocale();
+  if (!adminUser) redirect({ href: "/login", locale });
+
+  const id = text(formData, "id");
+  if (!groupIdPattern.test(id)) return;
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return;
+
+  const { error } = await supabase.from("instagram_embeds").delete().eq("id", id);
+  if (!error) revalidatePath(`/${locale}`, "layout");
 }

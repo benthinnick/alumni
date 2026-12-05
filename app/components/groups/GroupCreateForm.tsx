@@ -28,22 +28,26 @@ export default function GroupCreateForm() {
 
   return (
     <form action={action} className="mt-8 grid max-w-md gap-4">
-      <h2 className="text-xl font-bold text-slate-900">{t("create")}</h2>
       <label className="text-sm font-semibold text-slate-900">
         {t("name")}
         <input name="name" type="text" required className={fieldClass} />
       </label>
       <label className="text-sm font-semibold text-slate-900">
         {t("city")}
-        <input name="city" type="text" required className={fieldClass} />
+        <input name="city" type="text" className={fieldClass} />
       </label>
       <label className="text-sm font-semibold text-slate-900">
         {t("country")}
-        <input name="country" type="text" required className={fieldClass} />
+        <input name="country" type="text" className={fieldClass} />
       </label>
       <label className="text-sm font-semibold text-slate-900">
         {t("description")}
         <textarea name="description" rows={3} className={fieldClass} />
+      </label>
+      <label className="text-sm font-semibold text-slate-900">
+        {t("interests")}
+        <input name="interests" type="text" className={fieldClass} />
+        <span className="mt-1 block font-normal text-slate-500">{t("interestsHint")}</span>
       </label>
       <label className="text-sm font-semibold text-slate-900">
         {t("telegram")}

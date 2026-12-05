@@ -85,7 +85,7 @@ export default async function LocaleLayout({
             {t("skip")}
           </a>
           <Navbar accountLabel={accountLabel} />
-          <main id="main" className="flex-1">
+          <main id="main" className="flex-1 pt-24">
             {children}
           </main>
           <Footer signedIn={signedIn} />

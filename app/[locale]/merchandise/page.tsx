@@ -1,6 +1,7 @@
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import PageHero from "../../components/sections/PageHero";
 import Container from "../../components/ui/Container";
 import Section from "../../components/ui/Section";
 import { merchandise } from "@/app/lib/merchandise";
@@ -28,11 +29,11 @@ export default async function MerchandisePage({
   const t = await getTranslations("merchandisePage");
 
   return (
-    <Section pad="homeA">
-      <Container size="lg" paddingX="none" align="start">
-        <h1 className="text-h2 font-bold text-slate-900">{t("title")}</h1>
-        <p className="mt-4 max-w-2xl leading-relaxed">{t("intro")}</p>
-        <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
+    <>
+      <PageHero title={t("title")} intro={t("intro")} compact />
+      <Section pad="homeA">
+        <Container size="lg" paddingX="none" align="start">
+          <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
           {merchandise.map((item) => (
             <li key={item.id} className="border border-slate-200 bg-white">
               <img
@@ -47,8 +48,9 @@ export default async function MerchandisePage({
               </h2>
             </li>
           ))}
-        </ul>
-      </Container>
-    </Section>
+          </ul>
+        </Container>
+      </Section>
+    </>
   );
 }

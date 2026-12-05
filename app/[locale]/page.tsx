@@ -2,10 +2,8 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import EventsSection from "../components/sections/EventsSection";
-import FeaturedStory from "../components/sections/FeaturedStory";
 import GroupsSection from "../components/sections/GroupsSection";
 import Hero from "../components/sections/Hero";
-import InstagramSection from "../components/sections/InstagramSection";
 import StayConnected from "../components/sections/StayConnected";
 import StoriesSection from "../components/sections/StoriesSection";
 import { routing } from "@/i18n/routing";
@@ -26,11 +24,9 @@ export default async function Home({
   return (
     <>
       <Hero />
-      <FeaturedStory />
       <EventsSection />
       <GroupsSection />
       <StoriesSection />
-      <InstagramSection />
       <StayConnected />
     </>
   );

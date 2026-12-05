@@ -10,6 +10,8 @@ export const routing = defineRouting({
     "/events": "/events",
     "/merchandise": "/merchandise",
     "/groups": "/groups",
+    "/groups/new": "/groups/new",
+    "/groups/[id]": "/groups/[id]",
     "/login": "/login",
     "/signup": "/signup",
     "/account": "/account",

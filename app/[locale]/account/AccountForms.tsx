@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { createEvent, createUser } from "@/app/lib/auth/actions";
+import { createEvent, createInstagramEmbed, createUser, deleteInstagramEmbed } from "@/app/lib/auth/actions";
 import { initialFormState, type FormError } from "@/app/lib/auth/types";
 
 const fieldClass =
@@ -20,6 +20,7 @@ function statusMessage(
   if (error === "config") return config;
   if (
     error === "required" ||
+    error === "invalid" ||
     error === "passwordShort" ||
     error === "failed" ||
     error === "forbidden"
@@ -29,7 +30,11 @@ function statusMessage(
   return t("failed");
 }
 
-export default function AccountForms() {
+export default function AccountForms({
+  embeds,
+}: {
+  embeds: { id: string; permalink: string }[];
+}) {
   const t = useTranslations("auth.account");
   const config = useTranslations("auth")("notConfigured");
   const [userState, userAction, userPending] = useActionState(
@@ -38,6 +43,10 @@ export default function AccountForms() {
   );
   const [eventState, eventAction, eventPending] = useActionState(
     createEvent,
+    initialFormState,
+  );
+  const [embedState, embedAction, embedPending] = useActionState(
+    createInstagramEmbed,
     initialFormState,
   );
   const userMessage = statusMessage(
@@ -51,6 +60,13 @@ export default function AccountForms() {
     eventState.error,
     eventState.ok,
     t("eventCreated"),
+    t,
+    config,
+  );
+  const embedMessage = statusMessage(
+    embedState.error,
+    embedState.ok,
+    t("embedCreated"),
     t,
     config,
   );
@@ -125,6 +141,51 @@ export default function AccountForms() {
           {t("createEvent")}
         </button>
       </form>
+
+      <div className="grid max-w-md gap-4">
+      <form action={embedAction} className="grid gap-4">
+        <h2 className="text-xl font-bold text-slate-900">{t("addEmbed")}</h2>
+        <label className="text-sm font-semibold text-slate-900">
+          {t("permalink")}
+          <input name="permalink" type="url" required className={fieldClass} />
+        </label>
+        {embedMessage ? (
+          <p className="text-sm text-slate-700" role="status">
+            {embedMessage}
+          </p>
+        ) : null}
+        <button
+          type="submit"
+          disabled={embedPending}
+          className="justify-self-start bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+        >
+          {t("createEmbed")}
+        </button>
+      </form>
+      {embeds.length > 0 ? (
+        <ul className="grid gap-2">
+          {embeds.map((embed) => (
+            <li key={embed.id} className="flex items-center justify-between gap-3">
+              <a
+                href={embed.permalink}
+                className="min-w-0 truncate text-sm underline underline-offset-4"
+              >
+                {embed.permalink}
+              </a>
+              <form action={deleteInstagramEmbed}>
+                <input type="hidden" name="id" value={embed.id} />
+                <button
+                  type="submit"
+                  className="shrink-0 border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100"
+                >
+                  {t("removeEmbed")}
+                </button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      </div>
     </div>
   );
 }

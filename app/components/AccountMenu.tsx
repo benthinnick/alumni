@@ -39,7 +39,7 @@ export default function AccountMenu({ label }: { label: string }) {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="text-sm text-slate-700 underline-offset-4 hover:text-slate-950 hover:underline"
+        className="max-w-24 shrink truncate text-sm text-current underline-offset-4 hover:underline sm:max-w-none"
       >
         {label}
       </button>

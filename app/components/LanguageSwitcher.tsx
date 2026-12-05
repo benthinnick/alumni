@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
 import { cn } from "@/app/lib/cn";
-import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 type Props = {
@@ -21,6 +21,7 @@ function hrefForLocale(pathname: string, target: string) {
 
 export default function LanguageSwitcher({ className }: Props) {
   const pathname = usePathname() || "/";
+  const search = useSearchParams().toString();
   const locale = useLocale();
   const t = useTranslations("nav");
 
@@ -40,7 +41,7 @@ export default function LanguageSwitcher({ className }: Props) {
             </span>
           ) : null}
           <Link
-            href={hrefForLocale(pathname, code)}
+            href={`${hrefForLocale(pathname, code)}${search ? `?${search}` : ""}`}
             hrefLang={code === "kz" ? "kk" : code}
             className={cn(
               "transition-colors",

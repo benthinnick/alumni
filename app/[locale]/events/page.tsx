@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import EventCalendar from "../../components/events/EventCalendar";
+import PageHero from "../../components/sections/PageHero";
 import Container from "../../components/ui/Container";
 import Section from "../../components/ui/Section";
 import { routing } from "@/i18n/routing";
@@ -30,12 +31,13 @@ export default async function EventsPage({
   const events = await listAllEvents();
 
   return (
-    <Section pad="homeA">
-      <Container size="lg" paddingX="none" align="start">
-        <h1 className="text-h2 font-bold text-slate-900">{t("title")}</h1>
-        <p className="mt-4 max-w-2xl leading-relaxed">{t("intro")}</p>
-        <EventCalendar events={events} />
-      </Container>
-    </Section>
+    <>
+      <PageHero title={t("title")} intro={t("intro")} />
+      <Section pad="homeA">
+        <Container size="lg" paddingX="none" align="start">
+          <EventCalendar events={events} />
+        </Container>
+      </Section>
+    </>
   );
 }
