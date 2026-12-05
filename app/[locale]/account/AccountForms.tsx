@@ -101,6 +101,14 @@ export default function AccountForms() {
           <input name="location" type="text" className={fieldClass} />
         </label>
         <label className="text-sm font-semibold text-slate-900">
+          {t("city")}
+          <input name="city" type="text" required className={fieldClass} />
+        </label>
+        <label className="text-sm font-semibold text-slate-900">
+          {t("address")}
+          <input name="address" type="text" required className={fieldClass} />
+        </label>
+        <label className="text-sm font-semibold text-slate-900">
           {t("description")}
           <textarea name="description" rows={4} className={fieldClass} />
         </label>

@@ -1,17 +1,27 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { listEvents } from "@/app/lib/supabase/public";
 import Container from "../ui/Container";
 import Section from "../ui/Section";
 import SectionHeading from "../ui/SectionHeading";
 
-function formatWhen(value: string, locale: string) {
+function lang(locale: string) {
+  return locale === "kz" ? "kk" : locale;
+}
+
+function eventParts(value: string, locale: string) {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  const lang = locale === "kz" ? "kk" : locale;
-  return new Intl.DateTimeFormat(lang, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(date);
+  const language = lang(locale);
+  if (Number.isNaN(date.getTime())) {
+    return { day: value, month: "", time: "" };
+  }
+  return {
+    day: new Intl.DateTimeFormat(language, { day: "numeric" }).format(date),
+    month: new Intl.DateTimeFormat(language, { month: "short" })
+      .format(date)
+      .replace(".", ""),
+    time: new Intl.DateTimeFormat(language, { timeStyle: "short" }).format(date),
+  };
 }
 
 export default async function EventsSection() {
@@ -30,32 +40,43 @@ export default async function EventsSection() {
         {events.length === 0 ? (
           <p className="mt-8 leading-relaxed">{t("empty")}</p>
         ) : (
-          <ul className="mt-8 grid gap-4">
-            {events.map((event) => (
-              <li
-                key={event.id}
-                className="border border-slate-200 bg-white p-4"
-              >
-                <h3 className="text-lg font-semibold text-slate-900">
-                  {event.title}
-                </h3>
-                <p className="mt-1 text-sm text-slate-500">
-                  {formatWhen(event.starts_at, locale)}
-                  {event.location ? ` · ${event.location}` : ""}
-                </p>
-                {event.description ? (
-                  <p className="mt-2 leading-relaxed">{event.description}</p>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+          <table className="mt-8 w-full border-collapse text-left">
+            <caption className="sr-only">{t("title")}</caption>
+            <tbody>
+              {events.map((event) => {
+                const { day, month, time } = eventParts(event.starts_at, locale);
+                return (
+                  <tr key={event.id} className="border-t border-slate-200">
+                    <th
+                      scope="row"
+                      className="w-24 py-5 pr-4 align-middle font-normal"
+                    >
+                      <span className="block text-4xl font-bold leading-none text-slate-900">
+                        {day}
+                      </span>
+                      <span className="mt-1 block text-sm text-slate-500">
+                        {month}
+                      </span>
+                    </th>
+                    <td className="py-5 align-middle">
+                      <span className="block text-lg font-semibold text-slate-900">
+                        {event.title}
+                      </span>
+                      <span className="mt-1 block text-sm text-slate-500">
+                        {time}
+                        {event.location ? ` · ${event.location}` : ""}
+                        {event.city ? ` · ${event.city}` : ""}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         )}
-        <a
-          href="#benefits"
-          className="mt-6 inline-block underline underline-offset-4"
-        >
+        <Link href="/groups" className="mt-6 inline-block underline underline-offset-4">
           {t("link")}
-        </a>
+        </Link>
       </Container>
     </Section>
   );

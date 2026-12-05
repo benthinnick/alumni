@@ -9,6 +9,7 @@
     "menu": "Primary",
     "news": "News",
     "events": "Events",
+    "merchandise": "Merchandise",
     "benefits": "Benefits",
     "groups": "Groups",
     "stories": "Stories",
@@ -21,6 +22,50 @@
   "footer": {
     "address": "Alumni Office, address to be confirmed",
     "rights": "Alumni community"
+  },
+  "eventsPage": {
+    "title": "Events",
+    "intro": "Every event from 2026, on the day it happens.",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyDay": "Nothing is scheduled this day.",
+    "chooseDay": "Choose a day to see its events."
+  },
+  "merchandisePage": {
+    "title": "Merchandise",
+    "intro": "Clothing and gifts from the alumni community.",
+    "items": {
+      "hoodie": "Hoodie",
+      "tshirt": "T-shirt",
+      "cap": "Cap",
+      "tote": "Tote bag",
+      "mug": "Mug",
+      "notebook": "Notebook"
+    }
+  },
+  "groupsPage": {
+    "title": "Groups",
+    "intro": "Regional and interest groups for alumni.",
+    "empty": "There are no groups yet.",
+    "members": "{count, plural, one {# member} other {# members}}",
+    "create": "Create a group",
+    "name": "Group name",
+    "description": "Description",
+    "city": "City",
+    "country": "Country",
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "discord": "Discord",
+    "submit": "Create group",
+    "join": "Join",
+    "leave": "Leave",
+    "signIn": "to create or join a group.",
+    "signInLink": "Sign in",
+    "created": "Group created.",
+    "required": "Fill in the required fields.",
+    "invalid": "Check the links.",
+    "failed": "That could not be saved.",
+    "forbidden": "Sign in to do that."
   },
   "notFound": {
     "title": "Page not found",
@@ -45,8 +90,8 @@
       "eyebrow": "Featured events",
       "title": "What is coming up",
       "intro": "Talks, festivals, and welcome socials will be listed here.",
-      "empty": "No events have been published yet.",
-      "link": "See benefits"
+      "empty": "There are no upcoming events.",
+      "link": "See groups"
     },
     "benefits": {
       "eyebrow": "Alumni benefits",
@@ -76,7 +121,7 @@
       "eyebrow": "Alumni groups",
       "title": "Find a group",
       "body": "Regional and interest groups will help alumni meet near home.",
-      "link": "See alumni stories"
+      "link": "See groups"
     },
     "stories": {
       "eyebrow": "Stories",
@@ -168,6 +213,8 @@
       "titleLabel": "Title",
       "when": "Date and time",
       "location": "Location",
+      "city": "City",
+      "address": "Address",
       "description": "Description",
       "createUser": "Create user",
       "createEvent": "Create event",

@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import Container from "../ui/Container";
 import Section from "../ui/Section";
 import SectionHeading from "../ui/SectionHeading";
@@ -11,12 +12,9 @@ export default function GroupsSection() {
       <Container size="lg" paddingX="none" align="start">
         <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
         <p className="max-w-2xl leading-relaxed">{t("body")}</p>
-        <a
-          href="#stories"
-          className="mt-6 inline-block underline underline-offset-4"
-        >
+        <Link href="/groups" className="mt-6 inline-block underline underline-offset-4">
           {t("link")}
-        </a>
+        </Link>
       </Container>
     </Section>
   );

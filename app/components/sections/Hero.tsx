@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import Container from "../ui/Container";
 import Section from "../ui/Section";
 import SectionHeading from "../ui/SectionHeading";
@@ -26,12 +27,12 @@ export default function Hero() {
             onDark
           />
           <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href="#events"
+            <Link
+              href="/events"
               className={`${linkClass} bg-white text-slate-900 hover:bg-slate-100`}
             >
               {t("primary")}
-            </a>
+            </Link>
             <a
               href="#stay"
               className={`${linkClass} border border-white/40 text-white hover:bg-white/10`}

@@ -1,7 +1,6 @@
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import BenefitsSection from "../components/sections/BenefitsSection";
 import EventsSection from "../components/sections/EventsSection";
 import FeaturedStory from "../components/sections/FeaturedStory";
 import GroupsSection from "../components/sections/GroupsSection";
@@ -29,7 +28,6 @@ export default async function Home({
       <Hero />
       <FeaturedStory />
       <EventsSection />
-      <BenefitsSection />
       <GroupsSection />
       <StoriesSection />
       <InstagramSection />

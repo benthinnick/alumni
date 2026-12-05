@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
-import { parseProfile, parseSignup } from "./profile";
+import { groupLink } from "@/app/lib/groups";
+import { parseProfile, parseSignup, plainText } from "./profile";
 import type { FormState } from "./types";
 import { createAdminClient } from "@/app/lib/supabase/admin";
 import {
@@ -130,8 +131,10 @@ export async function createEvent(
   const title = text(formData, "title");
   const startsAt = text(formData, "startsAt");
   const location = text(formData, "location");
+  const city = plainText(String(formData.get("city") ?? ""), 80);
+  const address = plainText(String(formData.get("address") ?? ""), 200);
   const description = text(formData, "description");
-  if (!title || !startsAt) return { error: "required", ok: false };
+  if (!title || !startsAt || !city || !address) return { error: "required", ok: false };
 
   const startsAtDate = new Date(startsAt);
   if (Number.isNaN(startsAtDate.getTime())) return { error: "required", ok: false };
@@ -143,10 +146,92 @@ export async function createEvent(
     title,
     description: description || null,
     location: location || null,
+    city,
+    address,
     starts_at: startsAtDate.toISOString(),
     created_by: adminUser.id,
   });
 
   if (error) return { error: "failed", ok: false };
   return { error: null, ok: true };
+}
+
+const groupIdPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export async function createGroup(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const user = await getSessionUser();
+  if (!user) return { error: "forbidden", ok: false };
+
+  const name = plainText(String(formData.get("name") ?? ""), 80);
+  const description = plainText(String(formData.get("description") ?? ""), 500);
+  const city = plainText(String(formData.get("city") ?? ""), 80);
+  const country = plainText(String(formData.get("country") ?? ""), 80);
+  if (!name || !city || !country) return { error: "required", ok: false };
+
+  const telegram = groupLink(String(formData.get("telegram") ?? ""), "telegram");
+  const whatsapp = groupLink(String(formData.get("whatsapp") ?? ""), "whatsapp");
+  const discord = groupLink(String(formData.get("discord") ?? ""), "discord");
+  if ("error" in telegram || "error" in whatsapp || "error" in discord) {
+    return { error: "invalid", ok: false };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "config", ok: false };
+
+  const { data, error } = await supabase
+    .from("groups")
+    .insert({
+      name,
+      description: description || null,
+      city,
+      country,
+      telegram_url: telegram.url,
+      whatsapp_url: whatsapp.url,
+      discord_url: discord.url,
+      created_by: user.id,
+    })
+    .select("id")
+    .single();
+
+  if (error || !data) return { error: "failed", ok: false };
+
+  const membership = await supabase.from("group_members").insert({
+    group_id: data.id,
+    user_id: user.id,
+  });
+  if (membership.error) return { error: "failed", ok: false };
+
+  revalidatePath(`/${await getLocale()}/groups`);
+  return { error: null, ok: true };
+}
+
+async function changeMembership(formData: FormData, join: boolean) {
+  const user = await getSessionUser();
+  const locale = await getLocale();
+  if (!user) redirect({ href: "/login", locale });
+
+  const groupId = text(formData, "groupId");
+  if (!groupIdPattern.test(groupId)) return;
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return;
+
+  const query = supabase.from("group_members");
+  const { error } = join
+    ? await query.insert({ group_id: groupId, user_id: user.id })
+    : await query.delete().eq("group_id", groupId).eq("user_id", user.id);
+
+  if (!error) revalidatePath(`/${locale}/groups`);
+}
+
+export async function joinGroup(formData: FormData) {
+  await changeMembership(formData, true);
+}
+
+export async function leaveGroup(formData: FormData) {
+  await changeMembership(formData, false);
 }

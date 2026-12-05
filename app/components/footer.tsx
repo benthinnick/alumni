@@ -21,9 +21,15 @@ export default function Footer({ signedIn }: { signedIn: boolean }) {
           <ul className="flex flex-wrap gap-x-4 gap-y-2">
             {sectionNav.map((item) => (
               <li key={item.id}>
-                <a href={`/${locale}#${item.id}`} className={linkClass}>
-                  {t(item.key)}
-                </a>
+                {"href" in item ? (
+                  <Link href={item.href} className={linkClass}>
+                    {t(item.key)}
+                  </Link>
+                ) : (
+                  <a href={`/${locale}#${item.id}`} className={linkClass}>
+                    {t(item.key)}
+                  </a>
+                )}
               </li>
             ))}
             <li>

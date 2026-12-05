@@ -33,6 +33,19 @@ export async function getSessionUser() {
   return data.user;
 }
 
+export async function listMyGroupIds() {
+  const supabase = await createSupabaseServerClient();
+  const user = await getSessionUser();
+  if (!supabase || !user) return [];
+
+  const { data } = await supabase
+    .from("group_members")
+    .select("group_id")
+    .eq("user_id", user.id);
+
+  return (data ?? []).map((row) => row.group_id);
+}
+
 export async function getProfile(userId: string) {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
