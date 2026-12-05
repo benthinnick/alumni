@@ -83,19 +83,13 @@ export default function Navbar({ accountLabel }: { accountLabel: string | null }
             </li>
             {sectionNav.filter((item) => item.id !== "stories").map((item) => (
               <li key={item.id}>
-                {"href" in item ? (
-                  <Link
-                    href={item.href}
-                    className={linkClass(item.href)}
-                    aria-current={isCurrent(pathname, locale, item.href) ? "page" : undefined}
-                  >
-                    {t(item.key)}
-                  </Link>
-                ) : (
-                  <a href={`/${locale}#${item.id}`} className={linkClass(`#${item.id}`)}>
-                    {t(item.key)}
-                  </a>
-                )}
+                <Link
+                  href={item.href}
+                  className={linkClass(item.href)}
+                  aria-current={isCurrent(pathname, locale, item.href) ? "page" : undefined}
+                >
+                  {t(item.key)}
+                </Link>
               </li>
             ))}
           </ul>

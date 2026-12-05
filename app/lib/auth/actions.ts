@@ -217,6 +217,7 @@ export async function createGroup(
   const locale = await getLocale();
   revalidatePath(`/${locale}/groups`);
   redirect({ href: { pathname: "/groups/[id]", params: { id: data.id } }, locale });
+  return { error: null, ok: true };
 }
 
 function groupInterests(value: string) {
@@ -236,7 +237,10 @@ function groupInterests(value: string) {
 async function changeMembership(formData: FormData, join: boolean) {
   const user = await getSessionUser();
   const locale = await getLocale();
-  if (!user) redirect({ href: "/login", locale });
+  if (!user) {
+    redirect({ href: "/login", locale });
+    return;
+  }
 
   const groupId = text(formData, "groupId");
   if (!groupIdPattern.test(groupId)) return;
