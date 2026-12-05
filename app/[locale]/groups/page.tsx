@@ -61,21 +61,15 @@ export default async function GroupsPage({
       <PageHero title={t("title")} intro={t("intro")} />
       <Section pad="homeA">
         <Container size="lg" paddingX="none" align="start">
-        {user ? (
-          <p className="mt-6">
-            <Link href="/groups/new" className="underline underline-offset-4">
-              {t("create")}
-            </Link>
-          </p>
-        ) : (
-          <p className="mt-6">
+        {user ? null : (
+          <p className="mb-6">
             <Link href="/login" className="underline underline-offset-4">
               {t("signInLink")}
             </Link>{" "}
             {t("signIn")}
           </p>
         )}
-        <form method="get" className="mt-6 flex max-w-xl gap-2">
+        <form method="get" className="flex max-w-xl gap-2">
           <label className="sr-only" htmlFor="group-search">
             {t("search")}
           </label>
@@ -195,6 +189,17 @@ export default async function GroupsPage({
             )}
           </nav>
         ) : null}
+        </Container>
+      </Section>
+      <Section pad="homeA" tone="subtle">
+        <Container size="lg" paddingX="none" align="start">
+          <p className="max-w-2xl text-lg leading-relaxed text-slate-900">{t("createPrompt")}</p>
+          <Link
+            href={user ? "/groups/new" : "/login"}
+            className="mt-6 inline-block bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+          >
+            {t("create")}
+          </Link>
         </Container>
       </Section>
     </>

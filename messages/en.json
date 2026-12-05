@@ -46,6 +46,7 @@
   },
   "groupsPage": {
     "title": "Groups",
+    "breadcrumb": "Breadcrumb",
     "intro": "Regional and interest groups for alumni.",
     "empty": "There are no groups yet.",
     "search": "Search",
@@ -57,6 +58,7 @@
     "pages": "Pages",
     "members": "{count, plural, one {# member} other {# members}}",
     "create": "Create a group",
+    "createPrompt": "Didn't find what you were looking for? You can create your own group.",
     "name": "Group name",
     "description": "Description",
     "city": "City",

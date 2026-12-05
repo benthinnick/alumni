@@ -1,6 +1,7 @@
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import GroupBreadcrumb from "../../../components/groups/GroupBreadcrumb";
 import Container from "../../../components/ui/Container";
 import Section from "../../../components/ui/Section";
 import { joinGroup, leaveGroup } from "@/app/lib/auth/actions";
@@ -59,6 +60,7 @@ export default async function GroupPage({
   return (
     <Section pad="homeA">
       <Container size="lg" paddingX="none" align="start">
+        <GroupBreadcrumb label={t("breadcrumb")} groups={t("title")} current={group.name} />
         <h1 className="text-h2 font-bold text-slate-900">{group.name}</h1>
         <p className="mt-2 text-slate-500">{place}</p>
         {leader ? (

@@ -1,6 +1,7 @@
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import GroupBreadcrumb from "../../../components/groups/GroupBreadcrumb";
 import GroupCreateForm from "../../../components/groups/GroupCreateForm";
 import Container from "../../../components/ui/Container";
 import Section from "../../../components/ui/Section";
@@ -35,6 +36,7 @@ export default async function NewGroupPage({
   return (
     <Section pad="homeA">
       <Container size="lg" paddingX="none" align="start">
+        <GroupBreadcrumb label={t("breadcrumb")} groups={t("title")} current={t("create")} />
         <h1 className="text-h2 font-bold text-slate-900">{t("create")}</h1>
         <GroupCreateForm />
       </Container>
