@@ -38,7 +38,9 @@ export async function getProfile(userId: string) {
   if (!supabase) return null;
   const { data } = await supabase
     .from("profiles")
-    .select("id, email, full_name, role")
+    .select(
+      "id, email, first_name, surname, nickname, graduation_year, class, occupation, education, role",
+    )
     .eq("id", userId)
     .maybeSingle();
   return data;

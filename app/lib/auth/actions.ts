@@ -1,7 +1,9 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
+import { parseProfile, parseSignup } from "./profile";
 import type { FormState } from "./types";
 import { createAdminClient } from "@/app/lib/supabase/admin";
 import {
@@ -40,6 +42,53 @@ export async function signIn(
   return { error: null, ok: true };
 }
 
+export async function signUp(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const parsed = parseSignup(formData);
+  if (!parsed.ok) return { error: parsed.error, ok: false };
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "config", ok: false };
+
+  const { data, error } = await supabase.auth.signUp({
+    email: parsed.data.email,
+    password: parsed.data.password,
+    options: { data: parsed.data.profile },
+  });
+
+  if (error || !data.user) return { error: "failed", ok: false };
+  if (!data.session) return { error: "confirmEmail", ok: false };
+
+  redirect({ href: "/account", locale: await getLocale() });
+  return { error: null, ok: true };
+}
+
+export async function updateProfile(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const user = await getSessionUser();
+  if (!user) return { error: "forbidden", ok: false };
+
+  const parsed = parseProfile(formData);
+  if (!parsed.ok) return { error: parsed.error, ok: false };
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "config", ok: false };
+
+  const { error } = await supabase
+    .from("profiles")
+    .update(parsed.profile)
+    .eq("id", user.id);
+
+  if (error) return { error: "failed", ok: false };
+
+  revalidatePath(`/${await getLocale()}`, "layout");
+  return { error: null, ok: true };
+}
+
 export async function signOut() {
   const supabase = await createSupabaseServerClient();
   if (supabase) await supabase.auth.signOut();
@@ -53,10 +102,9 @@ export async function createUser(
   const adminUser = await requireAdmin();
   if (!adminUser) return { error: "forbidden", ok: false };
 
-  const fullName = text(formData, "fullName");
   const email = text(formData, "email");
   const password = String(formData.get("password") ?? "");
-  if (!fullName || !email || !password) return { error: "required", ok: false };
+  if (!email || !password) return { error: "required", ok: false };
   if (password.length < 8) return { error: "passwordShort", ok: false };
 
   const admin = createAdminClient();
@@ -66,7 +114,6 @@ export async function createUser(
     email,
     password,
     email_confirm: true,
-    user_metadata: { full_name: fullName },
   });
 
   if (error) return { error: "failed", ok: false };

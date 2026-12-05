@@ -1,13 +1,14 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { sectionNav } from "@/app/lib/sectionNav";
+import AccountMenu from "./AccountMenu";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Container from "./ui/Container";
 
 const linkClass =
   "text-sm text-slate-700 underline-offset-4 hover:text-slate-950 hover:underline";
 
-export default function Navbar({ signedIn }: { signedIn: boolean }) {
+export default function Navbar({ accountLabel }: { accountLabel: string | null }) {
   const t = useTranslations("nav");
   const locale = useLocale();
 
@@ -30,10 +31,8 @@ export default function Navbar({ signedIn }: { signedIn: boolean }) {
               </li>
             ))}
             <li>
-              {signedIn ? (
-                <Link href="/account" className={linkClass}>
-                  {t("account")}
-                </Link>
+              {accountLabel ? (
+                <AccountMenu label={accountLabel} />
               ) : (
                 <Link href="/login" className={linkClass}>
                   {t("signIn")}

@@ -4,6 +4,7 @@ export type FormError =
   | "passwordShort"
   | "failed"
   | "forbidden"
+  | "confirmEmail"
   | "config"
   | null;
 

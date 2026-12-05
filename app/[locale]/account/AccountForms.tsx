@@ -60,10 +60,6 @@ export default function AccountForms() {
       <form action={userAction} className="grid max-w-md gap-4">
         <h2 className="text-xl font-bold text-slate-900">{t("addUser")}</h2>
         <label className="text-sm font-semibold text-slate-900">
-          {t("name")}
-          <input name="fullName" type="text" autoComplete="name" className={fieldClass} />
-        </label>
-        <label className="text-sm font-semibold text-slate-900">
           {t("email")}
           <input name="email" type="email" autoComplete="off" className={fieldClass} />
         </label>

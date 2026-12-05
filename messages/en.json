@@ -14,6 +14,8 @@
     "stories": "Stories",
     "signIn": "Sign in",
     "account": "Account",
+    "cabinet": "Account",
+    "signOut": "Sign out",
     "switchLanguage": "Switch language"
   },
   "footer": {
@@ -118,12 +120,45 @@
       "password": "Password",
       "submit": "Sign in",
       "required": "Enter your email and password.",
-      "invalid": "Those details were not recognized."
+      "invalid": "Those details were not recognized.",
+      "needAccount": "Need an account?",
+      "signUp": "Create one"
+    },
+    "signup": {
+      "title": "Create an account",
+      "firstName": "Name",
+      "surname": "Surname",
+      "nickname": "Nickname (optional)",
+      "graduationYear": "Graduation year",
+      "class": "Class",
+      "classPlaceholder": "Choose a class",
+      "occupation": "Occupation",
+      "education": "Education",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account",
+      "required": "Fill in the required fields.",
+      "invalid": "Check the class, graduation year, and email.",
+      "passwordShort": "Use at least 8 characters.",
+      "failed": "That account could not be created.",
+      "confirmEmail": "Confirm your email, then sign in.",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
     },
     "account": {
-      "title": "Your account",
+      "title": "Account",
       "signedIn": "Signed in as {email}",
       "signOut": "Sign out",
+      "details": "Your details",
+      "firstName": "Name",
+      "surname": "Surname",
+      "nickname": "Nickname",
+      "graduationYear": "Graduation year",
+      "class": "Class",
+      "classPlaceholder": "Choose a class",
+      "occupation": "Occupation",
+      "education": "Education",
+      "empty": "—",
       "memberNote": "An administrator can add events.",
       "addUser": "Add a user",
       "addEvent": "Add an event",
@@ -141,7 +176,9 @@
       "required": "Fill in the required fields.",
       "passwordShort": "Use at least 8 characters.",
       "failed": "That could not be saved.",
-      "forbidden": "Only an administrator can do that."
+      "forbidden": "Only an administrator can do that.",
+      "save": "Save",
+      "saved": "Saved."
     }
   }
 }

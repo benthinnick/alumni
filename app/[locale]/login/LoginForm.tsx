@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { signIn } from "@/app/lib/auth/actions";
 import { initialFormState, type FormError } from "@/app/lib/auth/types";
 
@@ -53,6 +54,12 @@ export default function LoginForm() {
       >
         {t("submit")}
       </button>
+      <p className="text-sm text-slate-700">
+        {t("needAccount")}{" "}
+        <Link href="/signup" className="underline underline-offset-4">
+          {t("signUp")}
+        </Link>
+      </p>
     </form>
   );
 }

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Footer from "../components/footer";
 import Navbar from "../components/navbar";
 import { fontRootClassName, fontRootStyle } from "../fonts";
-import { getSessionUser } from "@/app/lib/supabase/server";
+import { getProfile, getSessionUser } from "@/app/lib/supabase/server";
 import { routing } from "@/i18n/routing";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -68,7 +68,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const t = await getTranslations("nav");
   const user = await getSessionUser();
+  const profile = user ? await getProfile(user.id) : null;
   const signedIn = Boolean(user);
+  const named = [profile?.surname, profile?.first_name].filter(Boolean).join(" ");
+  const accountLabel = signedIn ? named || profile?.email || user?.email || "" : null;
 
   return (
     <html
@@ -81,7 +84,7 @@ export default async function LocaleLayout({
           <a href="#main" className="skip-link">
             {t("skip")}
           </a>
-          <Navbar signedIn={signedIn} />
+          <Navbar accountLabel={accountLabel} />
           <main id="main" className="flex-1">
             {children}
           </main>

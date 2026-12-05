@@ -9,6 +9,7 @@ import { getProfile, getSessionUser } from "@/app/lib/supabase/server";
 import Container from "../../components/ui/Container";
 import Section from "../../components/ui/Section";
 import AccountForms from "./AccountForms";
+import ProfileForm from "./ProfileForm";
 
 export async function generateMetadata({
   params,
@@ -57,6 +58,17 @@ export default async function AccountPage({
       <Container size="lg" paddingX="none" align="start">
         <h1 className="text-h2 font-bold text-slate-900">{t("title")}</h1>
         <p className="mt-4 leading-relaxed">{t("signedIn", { email })}</p>
+        <h2 className="mt-8 text-xl font-bold text-slate-900">{t("details")}</h2>
+        <ProfileForm
+          email={email}
+          firstName={profile?.first_name ?? ""}
+          surname={profile?.surname ?? ""}
+          nickname={profile?.nickname ?? ""}
+          graduationYear={profile?.graduation_year?.toString() ?? ""}
+          classLetter={profile?.class ?? ""}
+          occupation={profile?.occupation ?? ""}
+          education={profile?.education ?? ""}
+        />
         <form action={signOut} className="mt-6">
           <button
             type="submit"
